@@ -19,12 +19,13 @@ API Key: read from st.secrets["LLM_API_KEY"] (see config.py _get_secret()).
 """
 
 from langchain_groq import ChatGroq
-from config import LLM_API_KEY, GROQ_MODEL, LLM_TEMPERATURE
+from config import get_llm_api_key, GROQ_MODEL, LLM_TEMPERATURE
 
 # ── Module-level singleton LLM instance ──────────────────────────────────────
 # Lazy-loaded on first access via get_llm(). Singleton avoids re-initialising
 # the Groq HTTP client (which sets up connection pools) on every agent call.
 _llm_instance: ChatGroq | None = None
+_last_api_key: str | None = None
 
 
 def get_llm(
@@ -50,7 +51,8 @@ def get_llm(
     Raises:
         ValueError: If LLM_API_KEY is empty (not set in secrets).
     """
-    if not LLM_API_KEY:
+    api_key = get_llm_api_key()
+    if not api_key:
         raise ValueError(
             "LLM_API_KEY is not set. "
             "Add it to .streamlit/secrets.toml (local) or the Streamlit Cloud "
@@ -62,17 +64,18 @@ def get_llm(
         return ChatGroq(
             model=model or GROQ_MODEL,
             temperature=temperature if temperature is not None else LLM_TEMPERATURE,
-            api_key=LLM_API_KEY,
+            api_key=api_key,
         )
 
-    # Default path: return (or lazily create) the shared singleton
-    global _llm_instance
-    if _llm_instance is None:
+    # Default path: return (or lazily create/refresh) the shared singleton
+    global _llm_instance, _last_api_key
+    if _llm_instance is None or _last_api_key != api_key:
         _llm_instance = ChatGroq(
             model=GROQ_MODEL,
             temperature=LLM_TEMPERATURE,
-            api_key=LLM_API_KEY,
+            api_key=api_key,
         )
+        _last_api_key = api_key
     return _llm_instance
 
 

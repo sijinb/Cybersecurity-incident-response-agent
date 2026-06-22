@@ -35,8 +35,11 @@ def _get_secret(key: str, default: str = "") -> str:
     val = ""
     try:
         import streamlit as st
+        # Log to Streamlit Cloud console for debugging
+        print(f"DEBUG secrets: checking for key '{key}' in st.secrets. Loaded keys: {list(st.secrets.keys())}")
         val = st.secrets.get(key, "")
-    except Exception:
+    except Exception as e:
+        print(f"DEBUG secrets: exception reading st.secrets: {e}")
         pass
 
     if not val or "YOUR_GROQ_API_KEY" in val:
@@ -50,6 +53,11 @@ def _get_secret(key: str, default: str = "") -> str:
     return val if val else default
 
 
+def get_llm_api_key() -> str:
+    """Retrieve the LLM API key dynamically at runtime."""
+    return _get_secret("LLM_API_KEY", "")
+
+
 # ═══════════════════════════════════════════════════════════════════════════════
 # Groq Cloud LLM — hosted llama3.1 inference (replaces local Ollama)
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -58,7 +66,7 @@ def _get_secret(key: str, default: str = "") -> str:
 #   llama-3.1-70b-versatile — higher quality, slower (use for report synthesis)
 #   mixtral-8x7b-32768      — large context window alternative
 
-LLM_API_KEY      = _get_secret("LLM_API_KEY", "")   # MUST be set — see .streamlit/secrets.toml
+LLM_API_KEY      = get_llm_api_key()   # Keep for backwards compatibility
 GROQ_MODEL       = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
 LLM_TEMPERATURE  = float(os.getenv("LLM_TEMPERATURE", "0.0"))  # 0 = deterministic for SOC audit trails
 
