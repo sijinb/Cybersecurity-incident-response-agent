@@ -19,7 +19,7 @@ import os
 # ── Load .env for local development (no-op in production/Streamlit Cloud) ───
 try:
     from dotenv import load_dotenv
-    load_dotenv()
+    load_dotenv(override=True)
 except ImportError:
     pass  # python-dotenv is optional; Streamlit Cloud doesn't need it
 
@@ -28,14 +28,26 @@ def _get_secret(key: str, default: str = "") -> str:
     """
     Retrieve a secret with Streamlit → env → default fallback chain.
 
-    Using try/except rather than 'if "streamlit" in sys.modules' prevents
-    import-order issues when config.py is imported before Streamlit runs.
+    If the retrieved Streamlit secret is empty or a placeholder, it falls back
+    to the environment variable, reloading .env to bypass any Streamlit-injected
+    placeholders.
     """
+    val = ""
     try:
         import streamlit as st
-        return st.secrets.get(key, os.environ.get(key, default))
+        val = st.secrets.get(key, "")
     except Exception:
-        return os.environ.get(key, default)
+        pass
+
+    if not val or "YOUR_GROQ_API_KEY" in val:
+        try:
+            from dotenv import load_dotenv
+            load_dotenv(override=True)
+        except ImportError:
+            pass
+        val = os.environ.get(key, default)
+
+    return val if val else default
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
