@@ -1,0 +1,48 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# .gitignore — Cybersecurity Incident Response Agent
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ── Environment & secrets ────────────────────────────────────────────────────
+.env
+*.pem
+*.key
+*.crt
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Virtual environments ─────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+
+# ── IDE ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── ChromaDB local storage ───────────────────────────────────────────────────
+chroma_data/
+
+# ── Docker volumes ───────────────────────────────────────────────────────────
+opensearch-data/
+
+# ── Streamlit secrets (NEVER commit — contains real API keys) ────────────────
+.streamlit/secrets.toml
+
+# ── HuggingFace / sentence-transformers model cache ──────────────────────────
+# Cached automatically by transformers; do not commit the ~90MB model weights
+.cache/
+huggingface/
+~/.cache/huggingface/

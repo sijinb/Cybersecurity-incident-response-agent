@@ -1,0 +1,111 @@
+CIS Controls v8 — Selected Controls for Network Security and Incident Response
+════════════════════════════════════════════════════════════════════════════════
+
+CIS CONTROL 4: SECURE CONFIGURATION OF ENTERPRISE ASSETS AND SOFTWARE
+──────────────────────────────────────────────────────────────────────
+Establish and maintain the secure configuration of enterprise assets (end-user
+devices, including portable and mobile; network devices; non-computing/IoT devices;
+and servers) and software (operating systems and applications).
+
+4.1 Establish and Maintain a Secure Configuration Process:
+  Establish and maintain a secure configuration process for enterprise assets
+  (end-user devices, including portable and mobile, network devices, non-computing/IoT
+  devices, and servers) and software (operating systems and applications). Review and
+  update documentation annually, or when significant enterprise changes occur that
+  could impact this Safeguard.
+
+SSH-Specific Guidance:
+  - Disable password-based authentication; use SSH key pairs
+  - Implement certificate-based SSH authentication for large environments
+  - Configure idle timeout (ClientAliveInterval 300, ClientAliveCountMax 0)
+  - Restrict SSH access by source IP using AllowUsers or firewall rules
+  - Use SSH bastion/jump hosts for accessing internal networks
+
+
+CIS CONTROL 7: CONTINUOUS VULNERABILITY MANAGEMENT
+───────────────────────────────────────────────────
+Continuously acquire, assess, and take action on new information in order to identify
+vulnerabilities, remediate, and minimize the window of opportunity for attackers.
+
+7.1 Establish and Maintain a Vulnerability Management Process:
+  Establish and maintain a documented vulnerability management process for enterprise
+  assets. Review and update documentation annually, or when significant enterprise
+  changes occur that could impact this Safeguard.
+
+7.4 Perform Automated Application Patch Management:
+  Perform application updates on enterprise assets through automated patch management
+  on a monthly, or more frequent, basis.
+
+7.5 Perform Automated Vulnerability Scans of Internal Enterprise Assets:
+  Perform automated vulnerability scans of internal enterprise assets on a quarterly,
+  or more frequent, basis. Conduct both authenticated and unauthenticated scans, using
+  a SCAP-compliant vulnerability scanning tool.
+
+Remediation Timeline Guidance:
+  - Critical vulnerabilities (CVSS ≥ 9.0): Remediate within 48 hours
+  - High vulnerabilities (CVSS 7.0–8.9): Remediate within 30 days
+  - Medium vulnerabilities (CVSS 4.0–6.9): Remediate within 90 days
+  - Low vulnerabilities (CVSS < 4.0): Remediate within next maintenance window
+
+
+CIS CONTROL 8: AUDIT LOG MANAGEMENT
+────────────────────────────────────
+Collect, alert, review, and retain audit logs of events that could help detect,
+understand, or recover from an attack.
+
+8.2 Collect Audit Logs:
+  Collect audit logs. Ensure that logging, per the enterprise's audit log management
+  process, has been enabled across enterprise assets.
+
+8.5 Collect Detailed Audit Logs:
+  Configure detailed audit logging for enterprise assets containing sensitive data.
+  Include event source, date, username, timestamp, source addresses, destination
+  addresses, and other useful elements.
+
+8.11 Conduct Audit Log Reviews:
+  Conduct reviews of audit logs to detect anomalies or abnormal events that could
+  indicate a potential threat. Conduct reviews on a weekly, or more frequent, basis.
+
+
+CIS CONTROL 13: NETWORK MONITORING AND DEFENSE
+───────────────────────────────────────────────
+Operate processes and tooling to establish and maintain comprehensive network
+monitoring and defense against security threats across the enterprise's network
+infrastructure and user base.
+
+13.1 Centralize Security Event Alerting:
+  Centralize security event alerting across enterprise assets for log correlation
+  and analysis. Best practice implementation requires the use of a SIEM, which
+  includes vendor-defined event correlation alerts.
+
+13.3 Deploy a Network Intrusion Detection Solution:
+  Deploy a network intrusion detection solution on enterprise assets, where
+  appropriate. Example implementations include the use of a Network Intrusion
+  Detection System (NIDS) or equivalent cloud service provider (CSP) service.
+
+13.6 Collect Network Traffic Flow Logs:
+  Collect network traffic flow logs and/or network traffic to review and alert
+  upon from network devices.
+
+
+CIS CONTROL 17: INCIDENT RESPONSE MANAGEMENT
+─────────────────────────────────────────────
+Establish a program to develop and maintain an incident response capability
+(e.g., policies, plans, procedures, defined roles, training, and communications)
+to prepare, detect, and quickly respond to an attack.
+
+17.4 Establish and Maintain an Incident Response Process:
+  Establish and maintain an incident response process that addresses roles and
+  responsibilities, compliance requirements, and a communication plan. Review
+  annually, or when significant enterprise changes occur that could impact this
+  Safeguard.
+
+17.6 Define Mechanisms for Communicating During Incident Response:
+  Determine which primary and secondary mechanisms will be used to communicate and
+  report during a security incident. Mechanisms can include phone calls, emails,
+  or letters. Keep in mind that certain mechanisms may not be available during a
+  security incident (e.g., email may not be available if the network is compromised).
+
+17.8 Conduct Post-Incident Reviews:
+  Conduct post-incident reviews. Post-incident reviews help prevent incident
+  recurrence through identifying lessons learned and follow-up action.

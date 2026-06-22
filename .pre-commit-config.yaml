@@ -1,0 +1,64 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# .pre-commit-config.yaml — Cybersecurity Incident Response Agent
+# ═══════════════════════════════════════════════════════════════════════════════
+# Pre-commit hooks for code quality, security scanning, and formatting.
+# These hooks run automatically before each commit to catch issues early.
+#
+# Setup:
+#   pip install pre-commit
+#   pre-commit install
+#   pre-commit run --all-files   # run against entire codebase
+#
+# Hook categories:
+#   1. General hygiene — trailing whitespace, EOF fixers, YAML/JSON validation
+#   2. Security — detect private keys, Bandit security linter
+#   3. Formatting — Black code formatter for consistent style
+# ═══════════════════════════════════════════════════════════════════════════════
+
+repos:
+  # ── General code hygiene hooks ──────────────────────────────────────────────
+  # These catch common mistakes that slip past code review:
+  #   • trailing-whitespace: removes trailing spaces (can cause diff noise)
+  #   • end-of-file-fixer: ensures files end with a single newline (POSIX compliance)
+  #   • check-yaml: validates YAML syntax (catches docker-compose.yml errors early)
+  #   • check-json: validates JSON syntax (catches malformed config files)
+  #   • detect-private-key: scans for accidentally committed SSH/TLS private keys
+  #     — critical for a security-focused project!
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: detect-private-key
+
+  # ── Security linting with Bandit ────────────────────────────────────────────
+  # Bandit is a Python security linter that finds common security issues:
+  #   • Hardcoded passwords (B105, B106, B107)
+  #   • SQL injection risks (B608)
+  #   • Use of insecure hash functions (B303)
+  #   • Shell injection via subprocess (B602, B603)
+  # For a cybersecurity project, Bandit is essential — we practice what we preach.
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.7.9
+    hooks:
+      - id: bandit
+        args:
+          # Recursively scan all Python files
+          - "-r"
+          # Skip tests directory (test code often has intentional "bad" patterns)
+          - "--skip=B101"
+          # B101: assert statements are fine in non-production code
+        exclude: "tests/"
+
+  # ── Code formatting with Black ──────────────────────────────────────────────
+  # Black enforces a consistent code style with zero configuration.
+  # Line length is set to 100 (wider than default 88) to accommodate the
+  # verbose inline comments required by this project's documentation standards.
+  - repo: https://github.com/psf/black
+    rev: 24.4.2
+    hooks:
+      - id: black
+        args:
+          - "--line-length=100"

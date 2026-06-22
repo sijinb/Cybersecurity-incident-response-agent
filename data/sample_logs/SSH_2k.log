@@ -1,0 +1,43 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Sample SSH Auth Log — LogHub Format
+# ═══════════════════════════════════════════════════════════════════════════════
+# This is a representative sample of OpenSSH authentication log entries.
+# Format mirrors the LogHub SSH dataset (github.com/logpai/loghub).
+#
+# For a full dataset, download SSH_2k.log from:
+#   https://github.com/logpai/loghub/tree/master/OpenSSH
+#
+# Lines include both "Failed" and "Accepted" auth events for realistic testing.
+# The brute-force IPs (192.168.1.100, 10.0.0.50) have ≥5 failures each,
+# which should trigger the threat detection threshold.
+# ═══════════════════════════════════════════════════════════════════════════════
+Jun 21 03:14:07 server1 sshd[12345]: Failed password for root from 192.168.1.100 port 22 ssh2
+Jun 21 03:14:08 server1 sshd[12345]: Failed password for root from 192.168.1.100 port 22 ssh2
+Jun 21 03:14:09 server1 sshd[12345]: Failed password for root from 192.168.1.100 port 22 ssh2
+Jun 21 03:14:10 server1 sshd[12345]: Failed password for root from 192.168.1.100 port 22 ssh2
+Jun 21 03:14:11 server1 sshd[12345]: Failed password for root from 192.168.1.100 port 22 ssh2
+Jun 21 03:14:12 server1 sshd[12345]: Failed password for root from 192.168.1.100 port 22 ssh2
+Jun 21 03:14:13 server1 sshd[12345]: Failed password for root from 192.168.1.100 port 22 ssh2
+Jun 21 03:14:14 server1 sshd[12345]: Failed password for admin from 192.168.1.100 port 22 ssh2
+Jun 21 03:14:15 server1 sshd[12345]: Failed password for admin from 192.168.1.100 port 22 ssh2
+Jun 21 03:14:16 server1 sshd[12345]: Failed password for admin from 192.168.1.100 port 22 ssh2
+Jun 21 03:14:20 server1 sshd[12346]: Accepted password for alice from 10.0.0.1 port 51234 ssh2
+Jun 21 03:14:25 server1 sshd[12347]: Failed password for root from 10.0.0.50 port 43210 ssh2
+Jun 21 03:14:26 server1 sshd[12347]: Failed password for root from 10.0.0.50 port 43210 ssh2
+Jun 21 03:14:27 server1 sshd[12347]: Failed password for root from 10.0.0.50 port 43210 ssh2
+Jun 21 03:14:28 server1 sshd[12347]: Failed password for test from 10.0.0.50 port 43210 ssh2
+Jun 21 03:14:29 server1 sshd[12347]: Failed password for test from 10.0.0.50 port 43210 ssh2
+Jun 21 03:14:30 server1 sshd[12347]: Failed password for test from 10.0.0.50 port 43210 ssh2
+Jun 21 03:14:31 server1 sshd[12347]: Failed password for ubuntu from 10.0.0.50 port 43210 ssh2
+Jun 21 03:14:32 server1 sshd[12347]: Failed password for ubuntu from 10.0.0.50 port 43210 ssh2
+Jun 21 03:14:40 server1 sshd[12348]: Accepted password for bob from 172.16.0.5 port 60001 ssh2
+Jun 21 03:14:45 server1 sshd[12349]: Failed password for oracle from 203.0.113.10 port 55555 ssh2
+Jun 21 03:14:46 server1 sshd[12349]: Failed password for oracle from 203.0.113.10 port 55555 ssh2
+Jun 21 03:14:47 server1 sshd[12349]: Failed password for postgres from 203.0.113.10 port 55555 ssh2
+Jun 21 03:14:50 server1 sshd[12350]: Accepted password for charlie from 10.0.0.3 port 49876 ssh2
+Jun 21 03:15:01 server1 sshd[12351]: Failed password for root from 192.168.1.200 port 33333 ssh2
+Jun 21 03:15:02 server1 sshd[12351]: Failed password for root from 192.168.1.200 port 33333 ssh2
+Jun 21 03:15:10 server2 sshd[5678]: Failed password for admin from 192.168.1.100 port 22 ssh2
+Jun 21 03:15:11 server2 sshd[5678]: Failed password for admin from 192.168.1.100 port 22 ssh2
+Jun 21 03:15:12 server2 sshd[5678]: Failed password for admin from 192.168.1.100 port 22 ssh2
+Jun 21 03:15:20 server2 sshd[5679]: Accepted password for deploy from 10.0.0.1 port 62000 ssh2

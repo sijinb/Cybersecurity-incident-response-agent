@@ -1,0 +1,107 @@
+NIST SP 800-53 Rev. 5 — Selected Controls for SSH Brute-Force and Vulnerability Management
+═══════════════════════════════════════════════════════════════════════════════════════════
+
+AC-7: UNSUCCESSFUL LOGON ATTEMPTS
+──────────────────────────────────
+Control: The information system enforces a limit of [Assignment: organization-defined
+number] consecutive invalid logon attempts by a user during a [Assignment: organization-defined
+time period] and automatically [Selection: locks the account/node for an Assignment:
+organization-defined time period; locks the account/node until released by an administrator;
+delays next logon prompt according to Assignment: organization-defined delay algorithm]
+when the maximum number of unsuccessful attempts is exceeded.
+
+Supplemental Guidance: This control applies regardless of whether the logon occurs via a
+local or network connection. Due to the potential for denial of service, automatic lockouts
+initiated by information systems are usually temporary and automatically release after a
+predetermined time period established by organizations. If a delay algorithm is selected,
+organizations may choose to employ different algorithms for different information system
+components based on the capabilities of those components.
+
+Implementation Recommendations:
+  1. Configure SSH MaxAuthTries to 3 in /etc/ssh/sshd_config
+  2. Implement fail2ban or similar intrusion prevention system
+  3. Set account lockout duration to minimum 15 minutes
+  4. Log all failed authentication attempts to a central SIEM
+  5. Alert SOC on threshold breach (≥5 failures in 1 minute from single IP)
+
+
+SI-4: INFORMATION SYSTEM MONITORING
+────────────────────────────────────
+Control: The organization monitors the information system to detect:
+  (a) Attacks and indicators of potential attacks in accordance with [Assignment:
+      organization-defined monitoring objectives];
+  (b) Unauthorized local, network, and remote connections.
+
+The organization identifies unauthorized use of the information system through
+[Assignment: organization-defined techniques and methods].
+
+Supplemental Guidance: Information system monitoring includes external and internal
+monitoring. External monitoring includes the observation of events occurring at the
+information system boundary. Internal monitoring includes the observation of events
+occurring within the information system. Organizations can monitor information systems
+by observing audit activities in real time.
+
+Implementation Recommendations:
+  1. Deploy network-based and host-based intrusion detection systems (IDS)
+  2. Monitor SSH auth logs for patterns: Failed password, Invalid user
+  3. Aggregate logs to a centralised platform (OpenSearch, Splunk, ELK)
+  4. Create detection rules for known attack patterns (brute-force, credential stuffing)
+  5. Review monitoring findings at least weekly; critical alerts within 1 hour
+
+
+RA-5: VULNERABILITY SCANNING
+─────────────────────────────
+Control: The organization:
+  (a) Scans for vulnerabilities in the information system and hosted applications
+      [Assignment: organization-defined frequency and/or randomly] and when new
+      vulnerabilities potentially affecting the system/applications are identified
+      and reported;
+  (b) Employs vulnerability scanning tools and techniques that facilitate
+      interoperability among tools and automate parts of the vulnerability
+      management process;
+  (c) Analyzes vulnerability scan reports and results from security control assessments;
+  (d) Remediates legitimate vulnerabilities [Assignment: organization-defined response
+      times] in accordance with an organizational assessment of risk;
+  (e) Shares information obtained from the vulnerability scanning process and security
+      control assessments with [Assignment: organization-defined personnel or roles].
+
+Implementation Recommendations:
+  1. Schedule automated vulnerability scans at least monthly (weekly for critical assets)
+  2. Cross-reference scan results with NVD CVE database for CVSS scoring
+  3. Remediate Critical (CVSS ≥ 9.0) vulnerabilities within 48 hours
+  4. Remediate High (CVSS 7.0–8.9) vulnerabilities within 30 days
+  5. Maintain a vulnerability tracking system with remediation status
+
+
+CM-6: CONFIGURATION SETTINGS
+─────────────────────────────
+Control: The organization establishes and documents configuration settings for
+information technology products employed within the information system using
+[Assignment: organization-defined security configuration checklists] that reflect
+the most restrictive mode consistent with operational requirements.
+
+SSH Hardening Configuration:
+  1. Disable root login: PermitRootLogin no
+  2. Use SSH key authentication only: PasswordAuthentication no
+  3. Disable empty passwords: PermitEmptyPasswords no
+  4. Set Protocol 2 only (disable SSHv1)
+  5. Limit SSH access to specific users/groups: AllowUsers / AllowGroups
+  6. Change default SSH port (defense in depth, not security by itself)
+  7. Set LoginGraceTime to 30 seconds
+  8. Set MaxStartups to limit concurrent unauthenticated connections
+
+
+AU-6: AUDIT REVIEW, ANALYSIS, AND REPORTING
+────────────────────────────────────────────
+Control: The organization:
+  (a) Reviews and analyzes information system audit records [Assignment:
+      organization-defined frequency] for indications of [Assignment:
+      organization-defined inappropriate or unusual activity];
+  (b) Reports findings to [Assignment: organization-defined personnel or roles].
+
+Implementation Recommendations:
+  1. Automated analysis of authentication logs at minimum every 15 minutes
+  2. Correlate failed login events across multiple hosts for distributed attacks
+  3. Generate incident reports for confirmed security events within 1 hour
+  4. Maintain audit trail of all analysis and response actions
+  5. Integrate with MITRE ATT&CK framework for technique classification

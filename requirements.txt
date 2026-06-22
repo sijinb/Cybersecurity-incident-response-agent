@@ -1,0 +1,44 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# requirements.txt — Veridian Secure SOC Incident Command Center
+# Streamlit Community Cloud — Cloud-Native Edition
+# ═══════════════════════════════════════════════════════════════════════════════
+#
+# Dependency groups:
+#   LangChain ecosystem  — orchestration, LLM integration, RAG pipeline
+#   Groq Cloud LLM       — hosted llama3.1 inference (replaces local Ollama)
+#   RAG / Embeddings     — HuggingFace sentence-transformers (CPU, no API key)
+#   Security tools       — nmap Python wrapper + NVD CVE API HTTP client
+#   Web framework        — Streamlit dashboard
+#   Utilities            — environment variable fallback for local dev
+#
+# REMOVED from local-dev version:
+#   langchain-ollama     — replaced by langchain-groq (cloud inference)
+#   opensearch-py        — replaced by in-memory Python store (no Docker needed)
+#   chromadb             — replaced by Chroma via langchain-community + HF embeddings
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ── LangChain core ecosystem ─────────────────────────────────────────────────
+langchain>=0.2.16               # Core framework (agents, tools, chains, prompts)
+langchain-core>=0.2.38          # Pydantic models, runnable interface
+langchain-community>=0.2.16     # Community integrations (Chroma vector store)
+langchain-text-splitters>=0.2.4 # RecursiveCharacterTextSplitter for RAG chunking
+langgraph>=0.2.14               # StateGraph multi-agent orchestration with HITL
+
+# ── Groq Cloud LLM (replaces local Ollama) ───────────────────────────────────
+groq>=0.9.0                     # Official Groq Python SDK
+langchain-groq>=0.1.9           # LangChain ChatGroq wrapper for llama3.1
+
+# ── RAG / Embeddings (CPU, no API key required) ───────────────────────────────
+sentence-transformers>=3.0.1    # all-MiniLM-L6-v2 embeddings, runs on CPU
+langchain-huggingface>=0.0.3    # LangChain HuggingFaceEmbeddings wrapper
+chromadb>=0.5.5                 # In-memory vector store for NIST/CIS RAG
+
+# ── Security tools ────────────────────────────────────────────────────────────
+python-nmap>=0.7.1              # Python wrapper for nmap (binary from packages.txt)
+requests>=2.32.3                # HTTP client for NIST NVD CVE 2.0 API queries
+
+# ── Web framework ─────────────────────────────────────────────────────────────
+streamlit>=1.37.0               # Interactive SOC dashboard
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.1            # .env loader for local development fallback

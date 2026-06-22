@@ -1,0 +1,13 @@
+# packages.txt
+# ─────────────────────────────────────────────────────────────────────────────
+# System-level packages installed via apt-get BEFORE the Python environment
+# is built on Streamlit Community Cloud.
+#
+# Why nmap here and not in requirements.txt?
+#   python-nmap is a Python *wrapper* — it calls the nmap binary under the hood.
+#   The binary itself is a C program distributed as a system package, not a
+#   Python package. Streamlit Cloud reads this file and runs:
+#     apt-get install -y nmap
+#   …so the binary is on PATH when python-nmap.PortScanner() tries to call it.
+# ─────────────────────────────────────────────────────────────────────────────
+nmap
