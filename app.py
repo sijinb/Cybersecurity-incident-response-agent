@@ -17,6 +17,7 @@ import streamlit as st
 import json
 import uuid
 import os
+from config import LLM_API_KEY
 from orchestrator.graph import incident_response_app
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -490,6 +491,10 @@ with st.sidebar:
     """, unsafe_allow_html=True)
     
     st.header("⚙️ Configuration")
+    
+    # Debug LLM API Key (masked)
+    key_display = f"{LLM_API_KEY[:6]}...{LLM_API_KEY[-4:]}" if len(LLM_API_KEY) > 10 else "NOT_SET"
+    st.markdown(f"🔑 **LLM Key**: `{key_display}`")
 
     # Safe File Uploader Widget (Dashed Neon Drag-and-drop zone)
     uploaded_file = st.file_uploader(
